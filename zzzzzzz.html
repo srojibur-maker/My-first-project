@@ -1,0 +1,376 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+  
+  <style type="text/css" media="all">
+  
+  *{
+    
+    margin: 0;
+    padding: 0;
+  box-sizing: border-box;
+  }
+  /*DEFAULT STYLE*/
+  button:hover{
+    background-color: hsla(315, 51%, 43%, 1);
+    
+  }
+  /*DEFAULT STYLE*/
+  
+  /*CONTAINER STYLE*/
+  .container{
+    width: 1200px;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(16, 38, 82, 0.69);
+    
+    position: relative;
+    
+    
+  }
+  /*CONTAINER STYLE*/
+  
+  /*TODO STYLE*/
+  
+  .cardTodo {
+  
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: auto;
+  padding: 15px;
+  background-color: hsla(267, 52%, 23%, 1);
+  border-radius: 10px;
+  
+}
+  
+  
+  
+  .Todo-inpu-div{
+  
+  
+  
+display: flex;
+
+  width: 100%;
+  
+    
+  }
+  
+  .todoInput{
+    border-radius: 10px;
+    
+    width: 70%;
+    
+    padding: 10px;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-style: italic;
+  }
+  
+  .add{
+    border-radius: 10px;
+    margin-left: 4px;
+    border: none;
+    width: 30%;
+    padding: 12px ;
+    font-size: 6vw;
+    background-color: rgba(25, 19, 83, 1);
+    color: white;
+    font-style: italic;
+    
+  }
+  
+  
+  
+  
+  
+
+.list-todo ul{
+  
+  list-style: none;
+  
+  
+  
+}
+
+.list-todo li{
+
+  animation: anim  .6s forwards ease;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+padding: 0px 10px;
+margin: 10px 0px;
+  
+  background-color: hsla(256, 88%, 28%, 0.67);
+  color:white;
+  
+  width: 100%;
+  
+  
+
+  
+}
+
+.list-todo span{
+  width: 70%;
+  font-style: italic;
+  font-size: 5vw;
+}
+
+.list-todo button{
+  width: 30%;
+font-style: italic;
+padding: 15px;
+border-radius: 10px;
+border: none;
+margin: 10px;
+font-size: 5vw;
+  
+}
+/*TODO STYLE*/
+/*ANIMATION*/
+
+
+
+@keyframes anim{
+  
+  0%{
+    
+    opacity: 0;
+    transform: translateY(-0);
+    
+  }
+  
+  100%{
+    opacity: 1;
+    transform: translateY(10px);
+    
+    
+  }
+  
+  
+  
+  
+  
+}
+
+
+
+
+/*ANIMATION*/
+
+
+
+/*RESPONSIVE DESIGN*/
+
+@media(min-width:768px){
+  
+  .cardTodo{
+    padding: 40px;
+  
+  }
+  .todoInput{
+   padding: 20px; 
+   font-size: 4rem;
+  
+  }
+  .add{
+    margin-left: 20px;
+  padding: 22px;
+  }
+  .list-todo li{
+    
+padding: 0px 20px;
+margin: 20px 0px;
+    
+  }
+  .list-todo button{
+    
+    
+    margin: 15px;
+    padding: 20px;
+  }
+  
+  
+}
+
+/*RESPONSIVE DESIGN*/
+
+
+
+  
+  
+  
+    
+  </style>
+  
+</head>
+<body><!--CONTAINER-->
+  <div class="container">
+    
+    <!--INPUT&BUTTON-->
+    <div class="cardTodo">
+          <div class="Todo-inpu-div">
+                       <input type="text" class="todoInput" value="" />
+         <button class="add">add</button>
+
+      
+    </div>
+    <!--ALL LIST-->
+    
+  <div class="list-todo">
+                    
+        </div>
+
+    
+
+    </div>
+
+  
+
+ 
+  
+  
+  </div>
+
+  
+  <script type="text/javascript" charset="utf-8">
+
+    let input=document.querySelector(".todoInput");
+    let addList=document.querySelector(".add");
+    let card=document.querySelector(".list-todo");
+    
+    //LOCAL STORAGE 
+    let localValue= JSON.parse(localStorage.getItem("todoValue"))||[]; 
+    
+   
+   
+   
+   
+    addList.addEventListener("click",()=>{
+   let value=input.value.trim();   
+    
+if(value===""){
+  
+  alert("কিছু লিখুন ");
+  return;
+  
+  
+}
+
+
+addValue(value);
+todo();
+      
+      input.value="";
+    })
+    
+    
+    const addValue=(value)=>{
+     
+
+      
+      localValue.push(value);
+      
+      
+      localStorage.setItem("todoValue",JSON.stringify(localValue));
+      
+      
+    }
+    
+  
+    
+    
+    const todo=()=>{
+    card.innerHTML="";
+    let ul=document.createElement("ul");
+    
+  
+    
+  localValue.forEach((value,index)=>{
+    let li =document.createElement("li");
+    let span=document.createElement("span"); 
+    span.innerHTML=value;
+    
+    
+    
+    span.addEventListener("click",()=>{
+      
+      input.value=span.innerHTML;
+      
+    localValue.splice(index,1);
+    
+    localStorage.setItem("todoValue", JSON.stringify(localValue));
+
+todo();
+      
+      
+    });
+    
+    
+    let removeBtn=document.createElement("button");
+    
+    removeBtn.innerHTML="remove";
+    removeBtn.id=li.id;
+    
+    removeBtn.addEventListener("click",()=>{
+      
+listRemove(index);
+    
+      
+    });
+    
+    li.appendChild(span);
+    li.appendChild(removeBtn);
+      ul.appendChild(li);
+      
+     
+    
+      
+      
+      
+      
+    })
+    
+    
+      
+      card.appendChild(ul);
+      
+      
+      
+    }
+
+    
+    const listRemove=(index)=>{
+      
+localValue.splice(index,1);
+
+localStorage.setItem("todoValue",JSON.stringify(localValue));
+
+todo();
+
+      
+      
+      
+    }
+    
+    
+    
+    todo();
+    
+    
+    
+  </script>
+  
+</body>
+</html>
